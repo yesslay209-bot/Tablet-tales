@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0e1c39" />
+    <title>Johnny Builds to Mars</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <section class="title-screen" id="title-screen" aria-labelledby="cover-title">
+      <div class="cover-topline"><span class="cover-brand"><b>P</b><i>&amp;</i><b class="cover-brand-pine">P</b> Parker &amp; Pine</span><span>AN INTERACTIVE STORYBOOK · VOL. 01</span><button class="cover-sound" id="cover-sound" type="button">Sound on</button></div>
+      <div class="cover-content">
+        <div class="cover-copy"><p class="cover-kicker">A LITTLE READER · A BIG ADVENTURE</p><h1 id="cover-title">Johnny Builds<br /><em>to Mars</em></h1><p>Help a curious kid and his very patient dog build a rocket from things around the house.</p><button class="open-story" id="open-story" type="button">Open the story <span>→</span></button><small>7 illustrated chapters · tap, drag, hold &amp; explore</small></div>
+        <div class="cover-scene" id="cover-scene" role="img" aria-label="Johnny and his dog look up at Mars from a rooftop"></div>
+      </div>
+      <div class="cover-footer"><span>Written for curious minds</span><span class="cover-stars">✦ · ✦ · ✦</span><span>By Parker &amp; Pine</span></div>
+    </section>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="logo" href="#" aria-label="Parker and Pine home"><span class="logo-p">P</span><span class="logo-amp">&amp;</span><span class="logo-pine">P</span><span class="logo-name">Parker &amp; Pine</span></a>
+        <div class="topbar-center"><span class="status-dot"></span><span class="book-meta" id="page-label">Page 1 of 7</span><span class="topbar-rule"></span><span class="topbar-caption">An interactive picture book</span></div>
+        <div class="topbar-actions"><span class="edition">VOL. 01 / 2024</span><button class="sound-button" id="sound-toggle" type="button" aria-label="Toggle sounds" aria-pressed="true"><span class="sound-bars"><i></i><i></i><i></i></span></button></div>
+      </header>
+
+      <section class="game-hud" aria-label="Johnny's mission progress">
+        <div class="player-chip"><span class="player-avatar">J</span><span><b>JOHNNY'S JOURNAL</b><small>Little explorer · mission 01</small></span></div>
+        <div class="mission-progress"><div class="progress-heading"><span>MISSION PROGRESS</span><b id="progress-copy">1 / 7 discoveries</b></div><div class="mission-track"><span id="mission-fill"></span><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+        <button class="map-button" id="map-button" type="button"><span class="map-pin">✦</span><span>Mission map</span><span>↗</span></button>
+      </section>
+
+      <main class="book-area">
+        <div class="journal-stamp"><span>FIELD<br />NOTE</span><b>07</b></div>
+        <div class="mission-rail" aria-hidden="true"><span>JOHNNY BUILDS TO MARS</span><i></i><span>KEEP LOOKING UP</span></div>
+        <div class="book-caption"><span class="caption-line"></span><span>READ / PLAY / WONDER</span></div>
+        <div class="book-shadow"></div>
+        <section class="book" aria-live="polite">
+          <div class="page-art" id="page-art"></div>
+          <div class="page-copy">
+            <div class="copy-ornament" aria-hidden="true"><span></span><span></span><span></span></div>
+            <div class="page-kicker" id="page-kicker">A PARKER &amp; PINE STORY</div>
+            <h1 id="page-title">Johnny Builds<br /><em>to Mars</em></h1>
+            <p id="page-text">One curious kid. One very big red planet. Tap the stars to wake up the night.</p>
+            <button class="read-button" id="read-button" type="button"><span>▷</span><span id="read-label">Read this page aloud</span></button>
+            <span class="reader-status" id="reader-status" aria-live="polite">AI reader ready</span>
+            <div class="interaction-hint" id="interaction-hint"><span class="hint-hand">✦</span><span id="hint-text">Tap the twinkly stars</span></div>
+          </div>
+        </section>
+        <div class="story-scroll-cue" id="story-scroll-cue" aria-hidden="true"><span>Scroll the page</span><b>↓</b></div>
+        <div class="scene-badge" id="scene-badge"><span class="badge-icon">✦</span><span><b id="badge-title">NIGHT WATCH</b><small id="badge-copy">Look closely</small></span></div>
+        <div class="book-bottom"><span class="page-number" id="page-number">01</span><div class="progress-dots" id="progress-dots"></div><span class="read-time">6 min read</span></div>
+      </main>
+
+      <nav class="book-nav" aria-label="Book pages">
+        <button class="nav-button prev" id="prev-button" type="button" disabled><span>←</span><span>Previous</span></button>
+        <button class="contents-button" id="contents-button" type="button"><span class="grid-icon">⁙</span><span>Contents</span></button>
+        <button class="nav-button next" id="next-button" type="button"><span>Next</span><span>→</span></button>
+      </nav>
+    </div>
+
+    <div class="contents-modal" id="contents-modal" hidden>
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="contents-title">
+        <button class="modal-close" id="modal-close" type="button" aria-label="Close contents">×</button>
+        <p class="page-kicker">JOHNNY'S MISSION</p><h2 id="contents-title">The adventure so far</h2>
+        <div id="contents-list"></div>
+      </div>
+    </div>
+    <div class="reward-toast" id="reward-toast" role="status" aria-live="polite" hidden><span>✦</span><b>Discovery unlocked!</b></div>
+    <script src="script.js"></script>
+  </body>
+</html>
